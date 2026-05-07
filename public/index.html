@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agente IA - Agendamento Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="icon">🤖</div>
+                <h1>Agente Efatá</h1>
+            </div>
+            <div class="status-container">
+                <div class="status-badge" id="status-badge">
+                    <div class="status-dot"></div>
+                    <span>Conectado</span>
+                </div>
+                <a href="/api/logout" class="logout-btn" title="Sair da Agenda">
+                    <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="currentColor" d="M16 17v-3H9v-4h7V7l5 5-5 5M14 2a2 2 0 0 1 2 2v2h-2V4H5v16h9v-2h2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9z"></path>
+                    </svg>
+                    Sair
+                </a>
+            </div>
+        </header>
+
+        <main class="chat-container" id="chat-container">
+            <div class="message system">
+                Olá! 👋
+                <br>Sou o **Agente Efatá**, seu assistente virtual de agendamento.
+                <br><br>Como posso ajudar você hoje?
+                <br>1️⃣ **Agendar reunião**
+                <br>2️⃣ **Remarcar reunião**
+                <br>3️⃣ **Cancelar reunião**
+                <br>4️⃣ **Consultar agenda**
+                <br><br>Digite a opção desejada ou simplesmente diga o que precisa!
+            </div>
+        </main>
+
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input type="text" id="user-input" placeholder="O que deseja agendar hoje?" autocomplete="off">
+            </div>
+            <button id="send-btn" title="Enviar Mensagem">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div id="auth-overlay" class="auth-overlay">
+            <h2>Escolha sua Agenda</h2>
+            <p>Para começar, conecte-se a um dos serviços abaixo para que eu possa gerenciar seus compromissos.</p>
+            <div class="login-options">
+                <a href="/login/outlook" class="login-btn outlook">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" width="20">
+                    Conectar Outlook
+                </a>
+                <a href="/login/google" class="login-btn google">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" width="20">
+                    Conectar Google
+                </a>
+                <a href="/api/use-local" class="login-btn local">
+                    <span style="font-size: 20px;">💻</span>
+                    Usar Agenda Local
+                </a>
+            </div>
+
+            <div class="whatsapp-card" id="whatsapp-card">
+                <hr>
+                <h3>📲 Conectar WhatsApp</h3>
+                <p>Escaneie o código para que o agente atenda por lá também.</p>
+                <div id="qrcode-container" class="qrcode-container">
+                    <div id="qr-loading" class="qr-status">Iniciando WhatsApp...</div>
+                    <img id="qr-image" src="" style="display:none; margin: 0 auto; border-radius: 8px; border: 4px solid #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <div id="whatsapp-connected" style="display:none; color: #10b981; font-weight: 600;">✅ WhatsApp Conectado!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

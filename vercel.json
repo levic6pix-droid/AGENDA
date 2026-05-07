@@ -1,0 +1,21 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1.js" },
+    { "source": "/(.*)", "destination": "/public/$1" }
+  ],
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 10
+    }
+  },
+  "env": {
+    "BASE_URL": "${BASE_URL}",
+    "SESSION_SECRET": "${SESSION_SECRET}",
+    "GOOGLE_CLIENT_ID": "${GOOGLE_CLIENT_ID}",
+    "GOOGLE_CLIENT_SECRET": "${GOOGLE_CLIENT_SECRET}",
+    "OUTLOOK_CLIENT_ID": "${OUTLOOK_CLIENT_ID}",
+    "OUTLOOK_CLIENT_SECRET": "${OUTLOOK_CLIENT_SECRET}",
+    "OUTLOOK_TENANT_ID": "${OUTLOOK_TENANT_ID}",
+    "REDIS_URL": "${REDIS_URL}"
+  }
+}
